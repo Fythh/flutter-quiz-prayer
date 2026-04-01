@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_quizprayer/theme.dart';
+import '../theme.dart';
 
 class PortfolioScreen extends StatelessWidget {
   const PortfolioScreen({super.key});
@@ -9,20 +9,42 @@ class PortfolioScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        const Text("Lumina Analytics", 
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textDark)),
-        const SizedBox(height: 8),
-        const Text("Real-time data orchestration platform.", style: TextStyle(color: Colors.grey)),
-        const SizedBox(height: 20),
-        Container(
-          height: 200,
-          decoration: BoxDecoration(
-            color: AppTheme.backgroundLight,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: const Center(child: Icon(Icons.pie_chart, size: 50, color: AppTheme.primaryTeal)),
-        ),
+        const Text("Portfolio", style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+        const Text("A curated selection of digital experiences.", style: TextStyle(color: Colors.grey)),
+        const SizedBox(height: 24),
+        _buildPortfolioCard("Youtube Analytics", "Real-time data orchestration platform.", Icons.analytics, true),
+        const SizedBox(height: 24),
+        _buildPortfolioCard("Clip AI Tools", "A minimalist wellness tracker.", Icons.phone_android, false),
       ],
+    );
+  }
+
+  Widget _buildPortfolioCard(String title, String desc, IconData icon, bool featured) {
+    return Container(
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.grey.shade200)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            height: 180, width: double.infinity,
+            decoration: BoxDecoration(color: const Color(0xFF1A2226), borderRadius: const BorderRadius.vertical(top: Radius.circular(20))),
+            child: featured ? const Center(child: Text("FEATURED", style: TextStyle(color: Colors.white, fontSize: 10))) : null,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 4),
+                Text(desc, style: const TextStyle(color: Colors.grey)),
+                const SizedBox(height: 12),
+                const Text("View Details →", style: TextStyle(color: AppTheme.primaryTeal, fontWeight: FontWeight.bold)),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 }

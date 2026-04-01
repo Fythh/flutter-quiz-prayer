@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_quizprayer/theme.dart';
+import '../theme.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -7,41 +7,71 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      // Spacing di figma kayaknya agak rapet di pinggir
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start, // Semua rata kiri
         children: [
-          // Foto Profil
-          Container(
-            height: 240,
-            width: double.infinity,
+          // FOTO PROFIL (Sekarang pake ukuran spesifik biar gak kegedean)
+        Container(
+            height: 120, // Tetep kotak kecil biar mirip figma
+            width: 120,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
               image: const DecorationImage(
-                image: NetworkImage('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=500'),
-                fit: BoxFit.cover,
+                // GANTI LINK DI SINI:
+                image: NetworkImage('https://dk2dv4ezy246u.cloudfront.net/widgets/sS7e1q7H141_large.jpg'),
+                fit: BoxFit.cover, // Biar wajahnya pas di tengah kotak
               ),
+              borderRadius: BorderRadius.circular(16), // Border radius
             ),
           ),
-          const SizedBox(height: 24),
-          // Label
+          const SizedBox(height: 24), // Jarak foto ke label
+          
+          // LABEL CREATIVE DIRECTOR
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: AppTheme.secondaryBlue,
+              color: const Color(0xFFB3CEE5), // Warna biru muda
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Text("CREATIVE DIRECTOR", 
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppTheme.primaryTeal)),
+            child: const Text(
+              "CREATIVE DIRECTOR", 
+              style: TextStyle(
+                fontSize: 10, 
+                fontWeight: FontWeight.bold, 
+                color: AppTheme.primaryTeal, // Warna teal
+                letterSpacing: 0.5, // Sedikit renggang teksnya biar mirip figma
+              ),
+            ),
           ),
-          const SizedBox(height: 16),
-          const Text("Alexandria Chen", 
-            style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: AppTheme.textDark)),
-          const SizedBox(height: 16),
+          const SizedBox(height: 16), // Jarak label ke nama
+          
+          // NAMA (Alexandria Chen)
           const Text(
-            "Architecting digital experiences at the intersection of aesthetic precision and functional clarity. Dedicated to the 'Atelier' philosophy of curated design.",
-            style: TextStyle(fontSize: 16, color: Colors.grey, height: 1.6),
+            "Alexandria Chen", 
+            style: TextStyle(
+              fontSize: 32, // Ukuran di figma gede banget
+              fontWeight: FontWeight.bold, 
+              color: AppTheme.textDark, // Warna hitam pekat
+              height: 1.1, // Jarak antar baris teks (kalau namanya panjang)
+            ),
           ),
+          const SizedBox(height: 16), // Jarak nama ke deskripsi
+          
+          // DESKRIPSI (Architecting digital experiences...)
+          // Pake Padding kiri biar ada efek 'quote' di figma
+          Padding(
+            padding: const EdgeInsets.only(left: 12),
+            child: const Text(
+              "Architecting digital experiences at the intersection of aesthetic precision and functional clarity. Dedicated to the 'Atelier' philosophy of curated design.",
+              style: TextStyle(
+                fontSize: 15, // Ukuran figma
+                color: Colors.grey, // Warna abu-abu
+                height: 1.6, // Jarak antar baris biar gak pusing bacanya
+              ),
+            ),
+          ),
+          const SizedBox(height: 40), // Jarak akhir ke bottom nav
         ],
       ),
     );
